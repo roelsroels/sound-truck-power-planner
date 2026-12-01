@@ -10,7 +10,11 @@ FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 DB_PATH=/data/planner.sqlite3 FORWARDED_ALLOW_IPS=127.0.0.1
 WORKDIR /opt/planner
 COPY requirements.txt ./
-RUN pip install --no-cache-dir --require-hashes --only-binary=:all: -r requirements.txt && \
+# The current base predates Debian's libzstd1 security update.
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends --only-upgrade libzstd1 && \
+    rm -rf /var/lib/apt/lists/* && \
+    pip install --no-cache-dir --require-hashes --only-binary=:all: -r requirements.txt && \
     groupadd -g 10001 planner && useradd --no-log-init -g planner -u 10001 -s /usr/sbin/nologin planner
 COPY app ./app
 COPY web ./web
