@@ -137,8 +137,14 @@ uv pip compile requirements.in --python-version 3.12 --generate-hashes --output-
 ```
 
 CI runs functional/security regression tests, audits the locked Python runtime,
-builds the production image and scans OS/language packages for fixable high/critical
-vulnerabilities. Unfixed image findings are excluded from that blocking scan and
+and builds and smoke-tests the production image. The separate `Container security`
+workflow (`.github/workflows/container-security.yml`) rebuilds and scans OS/language
+packages for fixable high/critical vulnerabilities on pushes to main, pull requests
+targeting main, Mondays at 05:23 UTC, and manual Actions runs. It uses pinned Trivy
+and checkout actions with read-only repository permissions; no registry credentials
+or image publishing are needed. Findings fail the `scan` job and appear in its
+Actions log. The README links live workflow badges for tests and container security.
+Unfixed image findings are excluded from that blocking scan and
 still need operational review; no scanner proves that a service has no vulnerabilities.
 The image revision check remains enabled. Tests cover streamed/declared size limits,
 slow bodies, early auth, rate/storage bounds, busy rejection, responsive health,

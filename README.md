@@ -1,5 +1,11 @@
 # Sound Truck Power Planner
 
+[![Tests](https://github.com/roelsroels/sound-truck-power-planner/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/roelsroels/sound-truck-power-planner/actions/workflows/ci.yml)
+[![Container security](https://github.com/roelsroels/sound-truck-power-planner/actions/workflows/container-security.yml/badge.svg?branch=main)](https://github.com/roelsroels/sound-truck-power-planner/actions/workflows/container-security.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](Dockerfile)
+[![Docker Compose](https://img.shields.io/badge/Docker%20Compose-supported-2496ED?logo=docker&logoColor=white)](compose.yaml)
+
 **Version 2.0** — equipment/source review, real-power measurements and supplier fuel curves, in the original Docker + SQLite footprint.
 
 A compact, self-hosted electrical **planning** tool for high-output mobile sound systems. Docker Compose deployment, persistent SQLite equipment catalogue, client-local projects, and a preloaded Powersoft/B&C test system. Public access requires no account; *catalogue changes* require an optional administrator token.
@@ -195,7 +201,10 @@ Public PDF/library/inspection requests now have early body/read-time/rate limits
 and one isolated processing slot. Shared writes authenticate before body parsing.
 Errors do not echo submitted input. API documentation is disabled by default.
 Runtime dependencies are upgraded and locked with hashes; CI audits dependencies
-and the production image. See [security controls and proxy guidance](docs/security.md).
+and the production image. A separate [Container security workflow](https://github.com/roelsroels/sound-truck-power-planner/actions/workflows/container-security.yml)
+builds and scans the runtime image on main pushes, pull requests, every Monday and
+manual runs. Fixable high/critical OS or Python-package vulnerabilities fail that
+check; inspect its Actions log for findings. See [security controls and proxy guidance](docs/security.md).
 
 **If you configured ADMIN_TOKEN:** it must now be 32–256 ASCII characters; rotate
 a shorter token before rebuilding. Leaving it empty still disables shared writes.

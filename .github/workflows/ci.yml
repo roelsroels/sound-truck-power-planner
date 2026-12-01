@@ -30,15 +30,6 @@ jobs:
           --cap-drop=ALL --security-opt=no-new-privileges:true
           --tmpfs /tmp:rw,noexec,nosuid,size=16m
           --entrypoint python sound-truck-power-planner:test -m app.smoke
-      - name: Scan production image for fixable high/critical vulnerabilities
-        uses: aquasecurity/trivy-action@8f28faec26515256b6d22074d1d2a8986f4cbd87
-        with:
-          image-ref: sound-truck-power-planner:test
-          format: table
-          ignore-unfixed: true
-          vuln-type: os,library
-          severity: HIGH,CRITICAL
-          exit-code: '1'
       - name: Verify embedded source revision
         run: >-
           docker run --rm --entrypoint python sound-truck-power-planner:test
